@@ -19,7 +19,6 @@ export class DirectLineService {
   };
 
   constructor(private http: HttpClient) {
-    this.myAppUrl = environment.appUrl;
     this.myApiUrl = './DirectLine';
   }
 

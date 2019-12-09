@@ -1,0 +1,28 @@
+a.disabled {
+    color: gray;
+    cursor: not-allowed;
+    text-decoration: underline;
+  }
+
+  .bg-primary {
+    background-color: red !important;
+}
+
+/*   a.navbar-brand{
+    font-size: 24px;
+    color: white;
+  }
+
+  .navbar-inverse{
+      background-color: red;
+      border-color: red;
+  }
+
+a {
+   color: white; 
+} */
+
+/* .navbar-inverse .navbar-nav>li>a{
+    color: white;
+    
+} */

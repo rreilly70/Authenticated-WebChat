@@ -1,4 +1,7 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import {BroadcastService} from '@azure/msal-angular';
+import { MsalService} from '@azure/msal-angular';
+import {Subscription} from 'rxjs/Subscription';
 import { DirectLineService } from '../../services/direct-line.service';
 import { ChatConfig } from 'src/app/models/ChatConfig';
 
@@ -18,17 +21,38 @@ window.WebChat = window.WebChat || {};
   templateUrl: './ng-webchat.component.html',
   styleUrls: ['./ng-webchat.component.css']
 })
-export class NgWebchatComponent implements OnInit {
+export class NgWebchatComponent implements OnInit, OnDestroy {
   @ViewChild('botWindow', { static: true }) botWindowElement: ElementRef;
   chatConfig$: ChatConfig;
+  loggedIn: boolean;
+  public userInfo: any = null;
+  private subscription: Subscription;
+  public isIframe: boolean;
 
-  constructor(private directLineService: DirectLineService) {
-
+  constructor(private directLineService: DirectLineService, private broadcastService: BroadcastService , private authService: MsalService) {
+    //  This is to avoid reload during acquireTokenSilent() because of hidden iframe
+    this.isIframe = window !== window.parent && !window.opener;
+   if (this.authService.getUser()) {
+      this.loggedIn = true;
+    } else {
+     this.loggedIn = false;
+   }
   }
 
   public ngOnInit(): void {
     this.directLineService.getDirectLine().subscribe(
-      (data: ChatConfig) => { this.chatConfig$ = data; },
+      (data: ChatConfig) => {
+        this.chatConfig$ = data;
+        this.broadcastService.subscribe('msal:loginFailure', (payload) => {
+          console.log('login failure ' + JSON.stringify(payload));
+          this.loggedIn = false;
+        });
+
+        this.broadcastService.subscribe('msal:loginSuccess', (payload) => {
+          console.log('login success ' + JSON.stringify(payload));
+          this.loggedIn = true;
+        });
+      },
       (err) => console.error(err),
       () => {
         const directLine = window.WebChat.createDirectLine({
@@ -58,6 +82,11 @@ export class NgWebchatComponent implements OnInit {
       });
   }
 
-
+  public ngOnDestroy(): void {
+    this.broadcastService.getMSALSubject().next(1);
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+  }
 
 }
