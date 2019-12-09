@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  appTitle: 'PHI HR Bot'
+  appTitle: '{YOUR TITLE HERE}'
 };
 
 /*
