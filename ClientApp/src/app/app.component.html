@@ -1,3 +1,20 @@
+<div class="">
+    <nav class="navbar navbar-dark bg-primary">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <a class="navbar-brand" href="#">{{title}}</a>
+        </div>
+<!--         <ul class="nav navbar-nav">
+            <li><a [routerLink]="['webChat']">WebChat</a></li>
+          </ul> -->
+        <ul class="nav navbar-nav navbar-right">
+<!--           <li class="nav-item"><a class="nav-link" *ngIf="!loggedIn"   (click)="login()"><span><i class="fas fa-sign-in-alt"></i></span> Login</a></li> -->
+          <li class="nav-item"><a class="nav-link" *ngIf="loggedIn" (click)="logout()"><span><i class="fas fa-sign-out-alt"></i></span> Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+    <!--This is to avoid reload during acquireTokenSilent() because of hidden iframe -->
+  <router-outlet *ngIf="!isIframe"></router-outlet>
+  </div>
 
-    <router-outlet></router-outlet>
 

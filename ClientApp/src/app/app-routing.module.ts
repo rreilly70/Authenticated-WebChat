@@ -1,11 +1,12 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { DirectLineComponent} from './components/direct-line/direct-line.component';
 import {NgWebchatComponent} from './components/ng-webchat/ng-webchat.component';
+import { MsalGuard } from '@azure/msal-angular';
 
 
 const routes: Routes = [
-  { path: '', component: NgWebchatComponent, pathMatch: 'full' },
+  { path: 'webChat', component: NgWebchatComponent, canActivate : [MsalGuard] },
+  { path: '', redirectTo: 'webChat', pathMatch: 'full'},
   { path: '**', redirectTo: '/' }
 ];
 

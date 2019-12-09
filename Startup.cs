@@ -13,6 +13,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 namespace phi_bot
 {
@@ -28,6 +29,7 @@ namespace phi_bot
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+
             services.AddControllersWithViews();
             // In production, the Angular files will be served from this directory
             services.AddSpaStaticFiles(configuration =>
@@ -36,24 +38,33 @@ namespace phi_bot
             });
 
             services.AddAuthentication(AzureADDefaults.BearerAuthenticationScheme)
-                .AddAzureADBearer(options => Configuration.Bind("AzureAd", options));
-
-/*             services.AddCors((options => 
-            { 
-                options.AddPolicy("FrontEnd", builder => builder
-                .AllowAnyOrigin()
-                .AllowAnyMethod()
-                .AllowAnyHeader()
-                .AllowCredentials()
-                );
-            })); */
-            services.AddCors(options =>
-            {
-                options.AddPolicy("MyAllowAllOverride",builder =>
+                .AddAzureADBearer(options =>
                 {
-                    builder.WithOrigins("http://localhost:4200");
+                    Configuration.Bind("AzureAd", options);
                 });
-            });
+
+            services.Configure<JwtBearerOptions>(AzureADDefaults.JwtBearerAuthenticationScheme, 
+                options => {
+                    // This is a Microsoft identity platform web API.
+                    options.Authority += "/v2.0";
+                    });
+
+/*             services.AddCors((options =>
+           {
+               options.AddPolicy("FrontEnd", builder => builder
+               .AllowAnyOrigin()
+               .AllowAnyMethod()
+               .AllowAnyHeader()
+               .AllowCredentials()
+               );
+           })); */
+            /* services.AddCors(options =>
+             {
+                 options.AddPolicy("MyAllowAllOverride",builder =>
+                 {
+                     builder.WithOrigins("http://localhost:4200");
+                 });
+             });*/
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -77,8 +88,9 @@ namespace phi_bot
                 app.UseSpaStaticFiles();
             }
 
-            app.UseCors("MyAllowAllOverride");
-            //app.UseCors("FrontEnd");
+            //app.UseCors("MyAllowAllOverride");
+
+            app.UseCors("FrontEnd");
             app.UseRouting();
             app.UseAuthentication();
             app.UseAuthorization();

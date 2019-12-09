@@ -15,7 +15,7 @@ using post_bot.Models;
 
 namespace post_bot.Controllers
 {
-    //[Authorize]
+    [Authorize]
     [ApiController]
     [Route("[controller]")]
     public class DirectLineController : ControllerBase
