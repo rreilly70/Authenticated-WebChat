@@ -17,7 +17,7 @@ export function loggerCallback(logLevel, message, piiEnabled) {
 export const protectedResourceMap: [
   string,
   string[]][] = [
-    [ 'https://localhost:5001/directline/bottoken', ['api://7e5df28e-dc8b-4c66-8143-ff6b116a5805/api-access']]
+    [ '/directline/bottoken', ['api://{YOUR CLIENT ID}/api-access']]
   ];
 
   const isIE = window.navigator.userAgent.indexOf('MSIE ') > -1 || window.navigator.userAgent.indexOf('Trident/') > -1;
