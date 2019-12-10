@@ -29,20 +29,17 @@ export const protectedResourceMap: [
   ],
   imports: [
    MsalModule.forRoot({
-      clientID: '7e5df28e-dc8b-4c66-8143-ff6b116a5805',
-      authority: 'https://login.microsoftonline.com/c8843a30-0a8e-46eb-b249-4069964aa1eb/',
+      clientID: '{YOUR CLIENT ID}',
+      authority: 'https://login.microsoftonline.com/{YOUR TENANT ID}/',
       validateAuthority: true,
-      /* redirectUri: 'https://localhost:5001/', */
       cacheLocation : 'localStorage',
       storeAuthStateInCookie: isIE, // set to true for IE 11
-      /* postLogoutRedirectUri: 'https://localhost:5001/', */
       navigateToLoginRequestUrl: true,
       popUp: !isIE,
-      consentScopes: [ 'api://7e5df28e-dc8b-4c66-8143-ff6b116a5805/api-access'],
+      consentScopes: [ '{CONSENT SCOPE}'],
       unprotectedResources: ['https://www.microsoft.com/en-us/'],
       protectedResourceMap: protectedResourceMap,
       logger: loggerCallback,
-      /* correlationId: '1234', */
       piiLoggingEnabled: false
     }),
     BrowserModule,
